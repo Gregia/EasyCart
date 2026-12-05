@@ -3,11 +3,14 @@
 :root{--ink:#172921;--green:#165843;--paper:#f6f7f3;--line:#d6dcd5;--muted:#546259;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header,main{max-width:1080px;margin:auto;padding:20px 32px}header{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);font-size:24px;font-weight:600;letter-spacing:-.04em}header img{width:36px;border-radius:8px}main{padding-block:40px 96px}h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,52px);line-height:1.04;letter-spacing:-.045em;font-weight:550;margin-bottom:24px}h2{font-size:24px;letter-spacing:-.025em;font-weight:550;margin:32px 0 16px}p,small{color:var(--muted)}#auth{display:grid;grid-template-columns:1fr minmax(320px,420px);gap:24px 64px;align-items:center;padding-block:64px}#auth h1{max-width:14ch}form,#group article,#results:not(:empty){background:white;border:1px solid var(--line);border-radius:16px;padding:24px}form{display:grid;gap:16px;max-width:640px}label{display:grid;gap:4px;font-weight:500}input,select,button{font:inherit;border-radius:8px;min-height:48px}input,select{width:100%;min-width:0;padding:8px 12px;color:var(--ink);border:1px solid #87978b;background:white}button{border:0;background:var(--green);color:white;padding:8px 16px;font-weight:500;cursor:pointer}button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #397f5d;outline-offset:3px}.secondary,nav button{background:transparent;color:var(--green)}nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:32px;padding-bottom:8px}nav button[aria-current=page]{background:#dfebe2;color:#123f30}article{overflow-wrap:anywhere}#basket article,.comparison{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}#basket{margin-bottom:20px}#basket button{font-size:14px}.comparison{flex-wrap:wrap;border-bottom:1px dashed #b5c2b8}.comparison:last-child{border:0}.comparison span{margin-left:auto;text-align:right}.comparison small{flex:1 0 100%}.best span{color:var(--green);font-weight:600}small{display:block}#group article{max-width:640px;margin-bottom:16px}#invite{display:block;padding:12px 0;user-select:all;overflow-wrap:anywhere}video{width:100%;max-height:300px}output:not(:empty){display:block;position:sticky;top:8px;z-index:3;background:white;color:var(--ink);border-left:4px solid var(--green);padding:12px 16px;margin-bottom:20px}.receipt{margin-top:32px;max-width:340px;padding:16px 0;border-block:1px dashed #99a99b}.receipt div{display:flex;justify-content:space-between;gap:16px}.receipt small{margin-bottom:8px}.receipt strong{font-weight:600;color:var(--green)}
 @media(max-width:720px){header,main{padding-inline:20px}main{padding-top:28px}#auth{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:24px}#auth .receipt{display:none}#auth h1{max-width:18ch}form{padding:20px}nav{position:fixed;z-index:4;bottom:0;left:0;right:0;justify-content:center;background:white;border-top:1px solid var(--line);margin:0;padding:4px 4px max(4px,env(safe-area-inset-bottom))}nav button{flex:1;font-size:14px;padding-inline:4px}}
-#lookup:not(:empty){border-block:1px dashed #9ba99c;padding:10px 0}#lookup .comparison:first-of-type span{font-weight:700;color:var(--green)}#connection:not(:empty){margin-bottom:10px}#basket .secondary{color:var(--muted)}header{background:var(--paper);color:var(--ink)}nav button{flex:1}</style>
+#lookup:not(:empty){border-block:1px dashed #9ba99c;padding:10px 0}#lookup .comparison:first-of-type span{font-weight:700;color:var(--green)}#connection:not(:empty){margin-bottom:10px}#basket .secondary{color:var(--muted)}header{background:var(--paper);color:var(--ink)}nav button{flex:1}#receipt{margin:1rem 0}#receipt summary{cursor:pointer;padding:12px 0;font-weight:650}#receipt textarea{width:100%;font:inherit}#receipt fieldset{margin:12px 0;padding:12px 0;border:0;border-bottom:1px solid #bbb;display:grid;grid-template-columns:1fr 1fr;gap:8px}#receipt fieldset label:first-child{grid-column:1/-1}#receipt fieldset input{min-width:0;width:100%}#receipt form[hidden]{display:none}</style>
 <header><img src="./icon.png" alt="">EasyCart</header><main><output id="message" role="status"></output><section id="auth"><div><h1>Quanto costa la tua lista?</h1><p>Segna i prezzi insieme al tuo gruppo e confronta la stessa spesa nei diversi supermercati.</p><div class="receipt"><small>Esempio di confronto · stessa lista</small><div><span>Supermercato A</span><strong>18,40 €</strong></div><div><span>Supermercato B</span><span>20,10 €</span></div></div></div><form id="account"><strong id="accountTitle">Accedi al tuo gruppo</strong><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><label id="inviteLabel" hidden>Codice gruppo (facoltativo)<input name="invite"></label><button id="submitAccount">Accedi</button><button type="button" class="secondary" id="toggle">Crea account</button></form></section>
 <section id="app" hidden><small id="connection" role="status"></small><nav><button data-page="list" aria-current="page">Lista</button><button data-page="price">Scansiona</button><button data-page="group">Gruppo</button></nav>
 <section id="list"><h1>Lista della spesa</h1><div id="basket"></div><form id="add"><label>Prodotto<select name="name"></select></label><label>Quantità<input name="qty" type="number" step="any" min="0.001" value="1" required></label><button>Salva quantità</button></form><h2>Confronto supermercati</h2><div id="results"></div></section>
-<section id="price" hidden><h1>Controlla un prezzo</h1><form id="record"><button type="button" id="scan">Scansiona codice</button><video id="video" playsinline muted hidden></video><label>Codice a barre (facoltativo)<input name="barcode" inputmode="numeric"></label><label>Categoria<input name="category" list="categories" required></label><datalist id="categories"></datalist><label>Nome prodotto<input name="name" list="products" required></label><datalist id="products"></datalist><div id="lookup" aria-live="polite"></div><label>Supermercato e sede<input name="shop" list="shops" required></label><datalist id="shops"></datalist><label>Unità<select name="unit"><option>pz</option><option>kg</option><option>l</option></select></label><label>Prezzo per unità (€)<input name="amount" type="number" min=".01" step=".01" required></label><button>Salva prezzo</button></form></section>
+<section id="price" hidden><h1>Controlla un prezzo</h1><details id="receipt"><summary>Importa scontrino</summary>
+<label>Foto dello scontrino<input id="receipt-photo" type="file" accept="image/*"></label>
+<details><summary>Incolla il testo dello scontrino</summary><label>Testo letto dal telefono<textarea id="receipt-text" rows="5"></textarea></label><button type="button" class="secondary" id="receipt-read">Leggi testo</button></details>
+<p id="receipt-status" role="status"></p><form id="receipt-review" hidden><label>Supermercato e sede<input id="receipt-shop" list="shops" maxlength="200" required></label><p>Controlla i prezzi per pezzo, kg o litro. Elimina le righe che vuoi escludere.</p><div id="receipt-lines"></div><button id="receipt-save">Importa prezzi</button></form></details><form id="record"><button type="button" id="scan">Scansiona codice</button><video id="video" playsinline muted hidden></video><label>Codice a barre (facoltativo)<input name="barcode" inputmode="numeric"></label><label>Categoria<input name="category" list="categories" required></label><datalist id="categories"></datalist><label>Nome prodotto<input name="name" list="products" required></label><datalist id="products"></datalist><div id="lookup" aria-live="polite"></div><label>Supermercato e sede<input name="shop" list="shops" required></label><datalist id="shops"></datalist><label>Unità<select name="unit"><option>pz</option><option>kg</option><option>l</option></select></label><label>Prezzo per unità (€)<input name="amount" type="number" min=".01" step=".01" required></label><button>Salva prezzo</button></form></section>
 <section id="group" hidden><h1>Il tuo gruppo</h1><article><p id="email"></p><p>Per condividere prezzi e lista, invita una persona a inserire questo codice quando crea il suo account.</p><code id="invite"></code></article><button id="logout">Esci</button></section></section></main>
 <script src="./scanner.js"></script><script>
 const el=id=>document.getElementById(id), forms=document.forms, productForm=forms.record.elements;
@@ -35,4 +38,88 @@ forms.record.onsubmit=guarded(async e=>{e.preventDefault();const d=Object.fromEn
 forms.add.onsubmit=guarded(async e=>{e.preventDefault();draw(await api('item',{...Object.fromEntries(new FormData(forms.add)),list:'Spesa'}))});
 productForm.category.oninput=suggest;productForm.name.onchange=()=>fill(state.products.find(p=>p[0]===productForm.name.value));productForm.barcode.onchange=()=>fill(state.products.find(p=>p[2]&&p[2]===productForm.barcode.value));
 el('scan').onclick=guarded(async()=>{if(reader)return stop();reader=new ZXing.BrowserMultiFormatReader();el('video').hidden=false;el('scan').textContent='Chiudi fotocamera';try{await reader.decodeFromVideoDevice(null,el('video'),result=>{if(result){productForm.barcode.value=result.getText();productForm.barcode.onchange();stop()}})}catch(e){stop();throw Error('Fotocamera non disponibile. Puoi digitare il codice.')}});
+
+function parseReceipt(text) {
+  const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
+  const fiscal = /^(?:documento|scontrino|p\.?\s*iva|partita|via\b|viale\b|piazza\b|tel\b|cassa\b|descrizione|codice|data\b)/i;
+  const shop = lines.slice(0,8).find(line => /[a-z]{3}/i.test(line) && !fiscal.test(line) && !/\d+[.,]\d{2}$/.test(line)) || '';
+  const products = [];
+  for (const line of lines) {
+    if (/^(?:totale(?:\s|$)|pagamento|contante|bancomat|carta di|resto\b)/i.test(line)) break;
+    if (fiscal.test(line) || /\b(?:sconto|iva|subtotale|imponibile|risparmio|pagato|punti|saldo|arrotondamento)\b/i.test(line)) continue;
+    const match = line.match(/^(.+?)\s+(?:€\s*)?(\d+[.,]\d{2})(?:\s*(?:€|[A-D]))?$/i);
+    if (!match || !/[a-zÀ-ÿ]/i.test(match[1]) || /(?:^|\s)-$/.test(match[1])) continue;
+    let name = match[1], price = match[2], unit = 'pz';
+    const quantity = name.match(/^(.*?)\s+(\d+(?:[.,]\d+)?)\s*(kg|pz|l)?\s*[x×]\s*(\d+[.,]\d{2})$/i);
+    if (quantity) { name = quantity[1]; price = quantity[4]; unit = (quantity[3] || 'pz').toLowerCase(); }
+    products.push({name,price,unit});
+  }
+  return {shop,products};
+}
+function receiptRow(product) {
+  const row = document.createElement('fieldset');
+  row.innerHTML = '<label>Prodotto<input maxlength="200" required></label><label>Prezzo €<input inputmode="decimal" required></label><label>Per<select><option>pz</option><option>kg</option><option>l</option></select></label><button type="button" class="secondary">Elimina</button>';
+  const [name,price] = row.querySelectorAll('input');
+  name.value = product.name; price.value = product.price;
+  row.querySelector('select').value = product.unit;
+  row.querySelector('button').onclick = () => row.remove();
+  return row;
+}
+function reviewReceipt(text) {
+  const {shop,products} = parseReceipt(text);
+  const shops = [...state.prices.map(p => p[1]), 'Coop','Conad','Esselunga','Lidl','Eurospin','Aldi','Carrefour','Pam','Despar'];
+  el('receipt-shop').value = shops.find(s => s.toLowerCase()===shop.toLowerCase()) || shop;
+  el('receipt-lines').replaceChildren(...products.map(receiptRow));
+  el('receipt-review').hidden = !products.length;
+  el('receipt-status').textContent = products.length ? 'Righe da controllare: '+products.length : 'Nessun prodotto riconosciuto. Prova una foto più nitida o correggi il testo.';
+}
+el('receipt-read').onclick = () => reviewReceipt(el('receipt-text').value);
+el('receipt-photo').onchange = async event => {
+  const input = event.target, file = input.files[0];
+  if (!file) return;
+  input.disabled = el('receipt-read').disabled = true;
+  el('receipt-review').hidden = true;
+  el('receipt-status').textContent = 'Preparazione della lettura…';
+  let worker;
+  try {
+    if (!window.Tesseract) await new Promise((resolve,reject) => {
+      const script = document.createElement('script');
+      script.src = 'https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';
+      script.onload = resolve; script.onerror = reject; document.head.append(script);
+    });
+    worker = await Tesseract.createWorker('ita',1,{logger: m => {
+      if (m.status === 'recognizing text') el('receipt-status').textContent = 'Lettura della foto · '+Math.round(m.progress*100)+'%';
+    }});
+    const result = await worker.recognize(file);
+    el('receipt-text').value = result.data.text;
+    reviewReceipt(result.data.text);
+  } catch {
+    el('receipt-status').textContent = 'Foto non leggibile. Verifica la connessione oppure incolla il testo dello scontrino.';
+  } finally {
+    input.disabled = el('receipt-read').disabled = false; input.value = '';
+    if (worker) await worker.terminate();
+  }
+};
+el('receipt-review').onsubmit = guarded(async e => {
+  e.preventDefault();
+  const shop = el('receipt-shop').value.trim();
+  const lines = [...el('receipt-lines').children].map(row => {
+    const [label,amount] = row.querySelectorAll('input');
+    const name = label.value.trim(), value = amount.value.trim().replace(',','.');
+    if (!shop || !name || !/^\d+(?:\.\d{1,2})?$/.test(value) || Number(value)<=0 || Number(value)>100000) throw Error('Controlla supermercato, nomi e prezzi.');
+    const known = state.products.find(p => p[0].toLowerCase()===name.toLowerCase());
+    const unit = row.querySelector('select').value;
+    if (known && known[3]!==unit) throw Error('Per '+known[0]+' usa '+known[3]+'.');
+    return {row,data:{shop,name:known?.[0]||name,category:known?.[1]||'Spesa',barcode:known?.[2]||'',unit,cents:Math.round(Number(value)*100)}};
+  });
+  if (!lines.length) throw Error('Seleziona almeno un prodotto.');
+  el('receipt-save').disabled = true;
+  try {
+    for (const {row,data} of lines) { await api('price',data); row.remove(); }
+    draw(localView());
+    el('receipt-review').hidden = true;
+    el('receipt-text').value = '';
+    el('receipt-status').textContent = 'Prezzi registrati: '+lines.length+'.';
+  } finally { el('receipt-save').disabled = false; }
+});
 </script><script src="./offline.js"></script></html>
