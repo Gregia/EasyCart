@@ -375,11 +375,68 @@
       }
     }
 
+    // Lettura del server (ai-scan.js). Compila il modulo dal risultato; lancia se qualcosa non va.
+    function applyAi(scan) {
+      const f = productForm;
+      const products = typeof state !== 'undefined' && state && state.products ? state.products : [];
+      const plan = window.AiScan.labelPlan(scan, products);
+      let price = plan.price, unit = plan.unit, reference = plan.reference;
+      if (price === null && reference) { price = reference.value; unit = reference.unit; reference = null; }
+      if (price === null && !plan.barcode && !plan.name) throw new Error(NO_PRICE);
+      // Prima il codice: per un codice sconosciuto il gestore svuota il nome, che va scritto dopo.
+      const typed = f.name.value;
+      if (plan.barcode && !f.barcode.value.trim()) {
+        f.barcode.value = plan.barcode;
+        try { if (typeof f.barcode.onchange === 'function') f.barcode.onchange(); } catch (e) { /* prodotto non ancora noto */ }
+        if (!f.name.value.trim() && typed.trim()) f.name.value = typed;
+      }
+      if (plan.name && (plan.matched || !f.name.value.trim())) f.name.value = plan.name;
+      if (typeof compareProduct === 'function') compareProduct();
+      unitButton.hidden = true;
+      if (price === null) { show(NO_PRICE, 'error'); return; }
+      f.unit.value = unit;
+      setValue(f.amount, price.toFixed(2));
+      if (reference) {
+        const label = reference.unit === 'kg' ? 'kg' : 'litro';
+        unitButton.textContent = 'Usa prezzo al ' + label + ': ' + euros(reference.value) + ' €';
+        unitButton.onclick = () => {
+          f.unit.value = reference.unit;
+          setValue(f.amount, reference.value.toFixed(2));
+          unitButton.hidden = true;
+          show('Prezzo al ' + label + ' impostato. ' + DONE, '');
+        };
+        unitButton.hidden = false;
+      }
+      show((plan.note ? plan.note + ' ' : '') + DONE, plan.note ? 'error' : '');
+    }
+
+    // Tenta prima la lettura del server; se fallisce restituisce il messaggio, e si passa al telefono.
+    async function readWithAi(file) {
+      if (typeof window.aiScan !== 'function' || !window.AiScan) return '';
+      const start = Date.now();
+      const tick = () => { const p = window.AiScan.progressAt(Date.now() - start); show('Lettura del cartellino…', 'busy', p.fraction); };
+      tick();
+      const timer = setInterval(tick, 500);
+      try {
+        applyAi(await window.aiScan('label', file));
+        return null;
+      } catch (e) {
+        return (e && e.message) || 'Lettura automatica non riuscita.';
+      } finally { clearInterval(timer); }
+    }
+
     async function readPhoto(file) {
       button.disabled = true;
       button.setAttribute('aria-busy', 'true');
       unitButton.hidden = true;
-      show('Preparazione della lettura…', 'busy', 0);
+      const failed = await readWithAi(file);
+      if (failed === null) {
+        button.disabled = false;
+        button.removeAttribute('aria-busy');
+        input.value = '';
+        return;
+      }
+      show(failed ? failed + ' Provo a leggerla sul telefono (meno preciso)…' : 'Preparazione della lettura…', 'busy', 0);
       let worker = null;
       let text = null;
       try {

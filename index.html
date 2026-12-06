@@ -3,14 +3,20 @@
 :root{--ink:#172921;--green:#165843;--paper:#f6f7f3;--line:#d6dcd5;--muted:#546259;font:16px/1.5 -apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}[hidden]{display:none!important}body{margin:0}header,main{max-width:1080px;margin:auto;padding:20px 32px}header{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);font-size:24px;font-weight:600;letter-spacing:-.04em}header img{width:36px;border-radius:8px}main{padding-block:40px 96px}h1,h2,p{margin:0}h1{font-size:clamp(32px,5vw,52px);line-height:1.04;letter-spacing:-.045em;font-weight:550;margin-bottom:24px}h2{font-size:24px;letter-spacing:-.025em;font-weight:550;margin:32px 0 16px}p,small{color:var(--muted)}#auth{display:grid;grid-template-columns:1fr minmax(320px,420px);gap:24px 64px;align-items:center;padding-block:64px}#auth h1{max-width:14ch}form,#group article,#results:not(:empty){background:white;border:1px solid var(--line);border-radius:16px;padding:24px}form{display:grid;gap:16px;max-width:640px}label{display:grid;gap:4px;font-weight:500}input,select,button{font:inherit;border-radius:8px;min-height:48px}input,select{width:100%;min-width:0;padding:8px 12px;color:var(--ink);border:1px solid #87978b;background:white}button{border:0;background:var(--green);color:white;padding:8px 16px;font-weight:500;cursor:pointer}button:hover{filter:brightness(.93)}:focus-visible{outline:3px solid #397f5d;outline-offset:3px}.secondary,nav button{background:transparent;color:var(--green)}nav{display:flex;gap:4px;border-bottom:1px solid var(--line);margin-bottom:32px;padding-bottom:8px}nav button[aria-current=page]{background:#dfebe2;color:#123f30}article{overflow-wrap:anywhere}#basket article,.comparison{display:flex;align-items:center;gap:12px;justify-content:space-between;padding:12px 0;border-bottom:1px solid var(--line)}#basket{margin-bottom:20px}#basket button{font-size:14px}.comparison{flex-wrap:wrap;border-bottom:1px dashed #b5c2b8}.comparison:last-child{border:0}.comparison span{margin-left:auto;text-align:right}.comparison small{flex:1 0 100%}.best span{color:var(--green);font-weight:600}small{display:block}#group article{max-width:640px;margin-bottom:16px}#invite{display:block;padding:12px 0;user-select:all;overflow-wrap:anywhere}video{width:100%;max-height:300px}output:not(:empty){display:block;position:sticky;top:8px;z-index:3;background:white;color:var(--ink);border-left:4px solid var(--green);padding:12px 16px;margin-bottom:20px}.receipt{margin-top:32px;max-width:340px;padding:16px 0;border-block:1px dashed #99a99b}.receipt div{display:flex;justify-content:space-between;gap:16px}.receipt small{margin-bottom:8px}.receipt strong{font-weight:600;color:var(--green)}
 @media(max-width:720px){header,main{padding-inline:20px}main{padding-top:28px}#auth{display:flex;flex-direction:column;align-items:stretch;padding:0;gap:24px}#auth .receipt{display:none}#auth h1{max-width:18ch}form{padding:20px}nav{position:fixed;z-index:4;bottom:0;left:0;right:0;justify-content:center;background:white;border-top:1px solid var(--line);margin:0;padding:4px 4px max(4px,env(safe-area-inset-bottom))}nav button{flex:1;font-size:14px;padding-inline:4px}}
-#lookup:not(:empty){border-block:1px dashed #9ba99c;padding:10px 0}#lookup .comparison:first-of-type span{font-weight:700;color:var(--green)}#connection:not(:empty){margin-bottom:10px}#basket .secondary{color:var(--muted)}header{background:var(--paper);color:var(--ink)}nav button{flex:1}#receipt{margin:1rem 0}#receipt summary{cursor:pointer;padding:12px 0;font-weight:650}#receipt textarea{width:100%;font:inherit}#receipt fieldset{margin:12px 0;padding:12px 0;border:0;border-bottom:1px solid #bbb;display:grid;grid-template-columns:1fr 1fr;gap:8px}#receipt fieldset label:first-child{grid-column:1/-1}#receipt fieldset input{min-width:0;width:100%}#receipt form[hidden]{display:none}</style>
+#lookup:not(:empty){border-block:1px dashed #9ba99c;padding:10px 0}#lookup .comparison:first-of-type span{font-weight:700;color:var(--green)}#connection:not(:empty){margin-bottom:10px}#basket .secondary{color:var(--muted)}header{background:var(--paper);color:var(--ink)}nav button{flex:1}#receipt{margin:1rem 0}#receipt summary{cursor:pointer;padding:12px 0;font-weight:650}#receipt textarea{width:100%;font:inherit}#receipt form[hidden]{display:none}
+#receipt-bar{height:4px;border-radius:2px;background:var(--line);overflow:hidden;margin-top:12px}#receipt-bar i{display:block;height:100%;background:var(--green);transform-origin:left;transform:scaleX(0);transition:transform .4s ease-out}
+#receipt-status,#receipt-check{padding:12px 16px;border-left:4px solid var(--green);background:white;color:var(--ink);overflow-wrap:anywhere}#receipt-status{margin-top:12px}#receipt-status:empty,#receipt-check:empty,#receipt-date:empty{display:none}#receipt-status[data-state=busy]{color:var(--muted);border-left-color:var(--line)}#receipt-status[data-state=error],#receipt-check[data-state=mismatch]{border-left-color:#8a2a1f}#receipt-check[data-state=unknown]{border-left-color:var(--line)}
+#receipt-phone,#receipt-shop-add{display:block;width:100%;margin-top:12px;height:auto;overflow-wrap:anywhere}#receipt-shop-add{margin:0}
+#receipt .rl{margin:0;padding:16px 0;border:0;border-bottom:1px dashed #b5c2b8;display:grid;grid-template-columns:minmax(0,1fr) 88px auto;gap:8px;align-items:end;min-width:0}#receipt .rl:last-child{border:0}#receipt .rl>label:first-child,#receipt .rl>small,#receipt .rl>.rl-cat{grid-column:1/-1}#receipt .rl small{font-size:14px}#receipt .rl .rl-known{color:var(--green)}#receipt .rl .rl-warn{color:#8a2a1f}
+@media(prefers-reduced-motion:reduce){#receipt-bar i{transition:none}}</style>
 <header><img src="./icon.png" alt="">EasyCart</header><main><output id="message" role="status"></output><section id="auth"><div><h1>Quanto costa la tua lista?</h1><p>Segna i prezzi insieme al tuo gruppo e confronta la stessa spesa nei diversi supermercati.</p><div class="receipt"><small>Esempio di confronto · stessa lista</small><div><span>Supermercato A</span><strong>18,40 €</strong></div><div><span>Supermercato B</span><span>20,10 €</span></div></div></div><form id="account"><strong id="accountTitle">Accedi al tuo gruppo</strong><label>Email<input name="email" type="email" autocomplete="username" required></label><label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><label id="inviteLabel" hidden>Codice gruppo (facoltativo)<input name="invite"></label><button id="submitAccount">Accedi</button><button type="button" class="secondary" id="toggle">Crea account</button></form></section>
 <section id="app" hidden><small id="connection" role="status"></small><nav><button data-page="list" aria-current="page">Lista</button><button data-page="price">Scansiona</button><button data-page="group">Gruppo</button></nav>
 <section id="list"><h1>Lista della spesa</h1><div id="basket"></div><form id="add"><label>Prodotto<select name="name"></select></label><label>Quantità<input name="qty" type="number" step="any" min="0.001" value="1" required></label><button>Salva quantità</button></form><h2>Confronto supermercati</h2><div id="results"></div></section>
 <section id="price" hidden><h1>Controlla un prezzo</h1><details id="receipt"><summary>Importa scontrino</summary>
 <label>Foto dello scontrino<input id="receipt-photo" type="file" accept="image/*"></label>
 <details><summary>Incolla il testo dello scontrino</summary><label>Testo letto dal telefono<textarea id="receipt-text" rows="5"></textarea></label><button type="button" class="secondary" id="receipt-read">Leggi testo</button></details>
-<p id="receipt-status" role="status"></p><form id="receipt-review" hidden><div id="receipt-shop" data-shop-pick="receipt"></div><p>Controlla i prezzi per pezzo, kg o litro. Elimina le righe che vuoi escludere.</p><div id="receipt-lines"></div><button id="receipt-save">Importa prezzi</button></form></details><form id="record"><button type="button" id="scan">Scansiona codice</button><video id="video" playsinline muted hidden></video><label>Codice a barre (facoltativo)<input name="barcode" inputmode="numeric"></label><label>Categoria<input name="category" list="categories" required></label><datalist id="categories"></datalist><label>Nome prodotto<input name="name" list="products" required></label><datalist id="products"></datalist><div id="lookup" aria-live="polite"></div><div data-shop-pick="record"></div><label>Unità<select name="unit"><option>pz</option><option>kg</option><option>l</option></select></label><label>Prezzo per unità (€)<input name="amount" type="number" min=".01" step=".01" required></label><button>Salva prezzo</button></form></section>
+<div id="receipt-bar" hidden><i></i></div><p id="receipt-status" role="status"></p><button type="button" class="secondary" id="receipt-phone" hidden>Leggi sul telefono (meno preciso)</button><datalist id="receipt-products"></datalist>
+<form id="receipt-review" hidden><div id="receipt-shop" data-shop-pick="receipt"></div><button type="button" class="secondary" id="receipt-shop-add" hidden></button><p id="receipt-date"></p><p id="receipt-check" role="status"></p><p>Controlla i prezzi per pezzo, kg o litro. Elimina le righe che vuoi escludere.</p><div id="receipt-lines"></div><button id="receipt-save">Importa prezzi</button></form></details><form id="record"><button type="button" id="scan">Scansiona codice</button><video id="video" playsinline muted hidden></video><label>Codice a barre (facoltativo)<input name="barcode" inputmode="numeric"></label><label>Categoria<input name="category" list="categories" required></label><datalist id="categories"></datalist><label>Nome prodotto<input name="name" list="products" required></label><datalist id="products"></datalist><div id="lookup" aria-live="polite"></div><div data-shop-pick="record"></div><label>Unità<select name="unit"><option>pz</option><option>kg</option><option>l</option></select></label><label>Prezzo per unità (€)<input name="amount" type="number" min=".01" step=".01" required></label><button>Salva prezzo</button></form></section>
 <section id="group" hidden><h1>Il tuo gruppo</h1><article><p id="email"></p><p>Per condividere prezzi e lista, invita una persona a inserire questo codice quando crea il suo account.</p><code id="invite"></code></article><h2>Supermercati</h2><div id="shop-group"></div><button id="logout">Esci</button></section></section></main>
 <script src="./scanner.js"></script><script>
 const el=id=>document.getElementById(id), forms=document.forms, productForm=forms.record.elements;
@@ -39,30 +45,147 @@ forms.add.onsubmit=guarded(async e=>{e.preventDefault();draw(await api('item',{.
 productForm.category.oninput=suggest;productForm.name.onchange=()=>fill(state.products.find(p=>p[0]===productForm.name.value));productForm.barcode.onchange=()=>fill(state.products.find(p=>p[2]&&p[2]===productForm.barcode.value));
 el('scan').onclick=guarded(async()=>{if(reader)return stop();reader=new ZXing.BrowserMultiFormatReader();el('video').hidden=false;el('scan').textContent='Chiudi fotocamera';try{await reader.decodeFromVideoDevice(null,el('video'),result=>{if(result){productForm.barcode.value=result.getText();productForm.barcode.onchange();stop()}})}catch(e){stop();throw Error('Fotocamera non disponibile. Puoi digitare il codice.')}});
 
+// Una riga da controllare: product = {name, price (testo o numero), unit, note?, raw?, category?, scanUnit?}.
+// Tutto il testo che arriva dalla lettura entra con value o textContent, mai come HTML.
 function receiptRow(product) {
-  const row = document.createElement('fieldset');
-  row.innerHTML = '<label>Prodotto<input maxlength="200" required></label><label>Prezzo €<input inputmode="decimal" required></label><label>Per<select><option>pz</option><option>kg</option><option>l</option></select></label><button type="button" class="secondary">Elimina</button>';
-  const [name,price] = row.querySelectorAll('input');
-  name.value = product.name; price.value = product.price;
-  row.querySelector('select').value = product.unit;
-  row.querySelector('button').onclick = () => row.remove();
-  if (product.note) { const note = document.createElement('small'); note.textContent = product.note; note.style.gridColumn = '1/-1'; row.append(note); }
+  const make = (tag, props = {}, ...kids) => { const e = document.createElement(tag); Object.assign(e, props); e.append(...kids); return e; };
+  const row = make('fieldset', {className: 'rl'});
+  const name = make('input', {maxLength: 200, required: true, autocomplete: 'off'});
+  const category = make('input', {maxLength: 200, autocomplete: 'off'});
+  const price = make('input', {inputMode: 'decimal', required: true});
+  const unit = make('select', {}, ...['pz','kg','l'].map(u => new Option(u,u)));
+  const remove = make('button', {type: 'button', className: 'secondary', textContent: 'Elimina'});
+  const known = make('small', {className: 'rl-known'}), warn = make('small', {className: 'rl-warn'});
+  const categoryLabel = make('label', {className: 'rl-cat'}, 'Categoria', category);
+  name.setAttribute('list','receipt-products'); category.setAttribute('list','categories');
+  name.dataset.f = 'name'; category.dataset.f = 'category'; price.dataset.f = 'price'; unit.dataset.f = 'unit';
+  name.value = product.name; category.value = product.category || 'Spesa'; unit.value = product.unit || 'pz';
+  price.value = typeof product.price === 'number' ? AiScan.euros(product.price) : (product.price ?? '');
+  const scanUnit = product.scanUnit || product.unit || 'pz';
+  const sync = () => {
+    const p = state.products.find(x => x[0].toLowerCase() === name.value.trim().toLowerCase());
+    known.hidden = !p; categoryLabel.hidden = !!p; category.required = !p; unit.disabled = !!p;
+    known.textContent = p ? 'già nella tua lista prodotti' : '';
+    if (p) unit.value = p[3];
+    warn.hidden = !(p && p[3] !== scanUnit);
+    warn.textContent = warn.hidden ? '' : 'In lista è per ' + AiScan.unitName(p[3]) + ': controlla il prezzo';
+    remove.setAttribute('aria-label', 'Elimina ' + (name.value.trim() || 'riga'));
+  };
+  name.oninput = sync; name.onchange = sync;
+  remove.onclick = () => { row.remove(); receiptCount(); };
+  row.append(make('label', {}, 'Prodotto', name), known, categoryLabel, make('label', {}, 'Prezzo €', price), make('label', {}, 'Per', unit), remove, warn);
+  if (product.note) row.append(make('small', {className: 'rl-note', textContent: product.note}));
+  if (product.raw && product.raw.toLowerCase() !== String(product.name).toLowerCase()) row.append(make('small', {className: 'rl-raw', textContent: 'Sullo scontrino: ' + product.raw}));
+  sync();
   return row;
+}
+function receiptStatus(text, kind) { const s = el('receipt-status'); if (s.textContent !== text) s.textContent = text; s.dataset.state = kind || ''; }
+function receiptCount() {
+  const n = el('receipt-lines').children.length;
+  receiptStatus(n ? 'Righe da importare: '+n : 'Hai tolto tutte le righe.');
+}
+// Svuota ciò che appartiene solo alla lettura automatica (negozio da aggiungere, totale, data).
+function resetReceiptExtras() {
+  el('receipt-shop-add').hidden = true; el('receipt-date').textContent = '';
+  const check = el('receipt-check'); check.textContent = ''; check.dataset.state = '';
+  el('receipt-phone').hidden = true;
+}
+function fillReceiptRows(products) {
+  options('receipt-products', state.products.map(p => p[0]));
+  el('receipt-lines').replaceChildren(...products.map(receiptRow));
 }
 function reviewReceipt(text) {
   const {shop,products} = parseReceipt(text);
+  resetReceiptExtras();
   chooseReceiptShop(shop);
-  el('receipt-lines').replaceChildren(...products.map(receiptRow));
+  fillReceiptRows(products);
   el('receipt-review').hidden = !products.length;
-  el('receipt-status').textContent = products.length ? 'Righe da controllare: '+products.length : 'Nessun prodotto riconosciuto. Prova una foto più nitida o correggi il testo.';
+  receiptStatus(products.length ? 'Righe da controllare: '+products.length : 'Nessun prodotto riconosciuto. Prova una foto più nitida o correggi il testo.', products.length ? '' : 'error');
+}
+function selectReceiptShop(id) {
+  const select = el('shop-select-receipt');
+  if (!select) return;
+  const option = [...select.options].find(o => o.value === id && o.dataset.new !== '1');
+  select.selectedIndex = option && id ? option.index : 0;
+  select.dispatchEvent(new Event('change'));
+}
+// Lettura del server: negozio, righe e controllo del totale.
+function reviewScannedReceipt(scan) {
+  resetReceiptExtras();
+  const rows = AiScan.reviewRows(scan, state.products);
+  if (!rows.length) {
+    el('receipt-review').hidden = true; el('receipt-phone').hidden = false;
+    receiptStatus('Non ho trovato righe. Inquadra tutto lo scontrino, con più luce.', 'error');
+    return;
+  }
+  const plan = AiScan.shopPlan(scan.shop, state.shops);
+  if (plan.kind === 'match') selectReceiptShop(plan.id);
+  else if (plan.kind === 'new') {
+    selectReceiptShop('');
+    const add = el('receipt-shop-add');
+    add.textContent = plan.label; add.dataset.name = plan.name; add.dataset.address = plan.address; add.hidden = false;
+  } else chooseReceiptShop('');
+  const date = AiScan.dateText(scan.date);
+  el('receipt-date').textContent = date ? 'Scontrino del ' + date : '';
+  const check = AiScan.checkMessage(scan);
+  el('receipt-check').textContent = check.text; el('receipt-check').dataset.state = check.state;
+  fillReceiptRows(rows.map(r => ({
+    name: r.name, price: r.price === null ? '' : r.price, unit: r.unit, scanUnit: r.scanUnit, category: r.category, raw: r.raw,
+    note: [AiScan.qtyText(r.qty, r.unit), r.discount > 0 ? 'Sconto sulla riga: ' + AiScan.eurosText(r.discount) : ''].filter(Boolean).join(' · ')
+  })));
+  el('receipt-review').hidden = false;
+  receiptStatus('Righe da controllare: '+rows.length);
+}
+el('receipt-shop-add').onclick = guarded(async () => {
+  const button = el('receipt-shop-add'), {name,address} = button.dataset;
+  button.disabled = true;
+  try {
+    const r = await api('shop', {name, address, lat: null, lng: null});
+    draw(r && r.shops ? r : await api('state'));
+    const id = AiScan.findShopId(state.shops, name, address);
+    if (id) selectReceiptShop(id); else chooseReceiptShop(name);
+    button.hidden = true;
+    notice('Supermercato aggiunto: '+name+'.');
+  } finally { button.disabled = false; }
+});
+function lockReceipt(busy) { el('receipt-photo').disabled = el('receipt-read').disabled = el('receipt-phone').disabled = busy; }
+// Finto avanzamento mentre il server legge (5-20 secondi). Restituisce la funzione che lo ferma.
+function startReceiptProgress() {
+  const bar = el('receipt-bar'), fill = bar.firstElementChild, start = Date.now();
+  const tick = () => { const p = AiScan.progressAt(Date.now() - start); fill.style.transform = 'scaleX('+p.fraction+')'; receiptStatus(p.message, 'busy'); };
+  bar.hidden = false; tick();
+  const timer = setInterval(tick, 500);
+  return () => { clearInterval(timer); bar.hidden = true; fill.style.transform = 'scaleX(0)'; };
+}
+let receiptFile = null;
+async function readReceiptWithAi(file) {
+  receiptFile = file;
+  lockReceipt(true);
+  el('receipt-review').hidden = true; el('receipt-phone').hidden = true;
+  const stopProgress = startReceiptProgress();
+  try {
+    const scan = await aiScan('receipt', file);
+    stopProgress();
+    reviewScannedReceipt(scan);
+  } catch (err) {
+    stopProgress();
+    receiptStatus(err.message || 'Non riesco a leggere la foto. Riprova con più luce.', 'error');
+    el('receipt-phone').hidden = false;
+  } finally { lockReceipt(false); }
 }
 el('receipt-read').onclick = () => reviewReceipt(el('receipt-text').value);
+el('receipt-phone').onclick = () => { if (receiptFile) readReceiptOnPhone(receiptFile); };
 el('receipt-photo').onchange = async event => {
   const input = event.target, file = input.files[0];
   if (!file) return;
+  try { await readReceiptWithAi(file); } finally { input.value = ''; }
+};
+// Lettura sul telefono (Tesseract): meno precisa, serve solo se quella del server non funziona.
+async function readReceiptOnPhone(file) {
+  const input = el('receipt-photo');
   input.disabled = el('receipt-read').disabled = true;
-  el('receipt-review').hidden = true;
-  el('receipt-status').textContent = 'Preparazione della lettura…';
+  el('receipt-review').hidden = true; el('receipt-phone').hidden = true;
+  receiptStatus('Preparazione della lettura…', 'busy');
   let worker;
   try {
     if (!window.Tesseract) await new Promise((resolve,reject) => {
@@ -71,29 +194,31 @@ el('receipt-photo').onchange = async event => {
       script.onload = resolve; script.onerror = reject; document.head.append(script);
     });
     worker = await Tesseract.createWorker('ita',1,{logger: m => {
-      if (m.status === 'recognizing text') el('receipt-status').textContent = 'Lettura della foto · '+Math.round(m.progress*100)+'%';
+      if (m.status === 'recognizing text') receiptStatus('Lettura della foto · '+Math.round(m.progress*100)+'%', 'busy');
     }});
     const result = await worker.recognize(file);
     el('receipt-text').value = result.data.text;
     reviewReceipt(result.data.text);
   } catch {
-    el('receipt-status').textContent = 'Foto non leggibile. Verifica la connessione oppure incolla il testo dello scontrino.';
+    receiptStatus('Foto non leggibile. Verifica la connessione oppure incolla il testo dello scontrino.', 'error');
   } finally {
-    input.disabled = el('receipt-read').disabled = false; input.value = '';
+    input.disabled = el('receipt-read').disabled = false;
     if (worker) await worker.terminate();
   }
-};
+}
 el('receipt-review').onsubmit = guarded(async e => {
   e.preventDefault();
   const shop = shopValue('receipt');
+  if (!shop) throw Error('Scegli il supermercato: tocca «Aggiungi» o sceglilo dall’elenco.');
+  const field = (row,f) => row.querySelector('[data-f='+f+']');
   const lines = [...el('receipt-lines').children].map(row => {
-    const [label,amount] = row.querySelectorAll('input');
-    const name = label.value.trim(), value = amount.value.trim().replace(',','.');
-    if (!shop || !name || !/^\d+(?:\.\d{1,2})?$/.test(value) || Number(value)<=0 || Number(value)>100000) throw Error('Controlla supermercato, nomi e prezzi.');
+    const name = field(row,'name').value.trim(), value = field(row,'price').value.trim().replace(',','.');
+    if (!name || !/^\d+(?:\.\d{1,2})?$/.test(value) || Number(value)<=0 || Number(value)>100000) throw Error('Controlla nomi e prezzi.');
     const known = state.products.find(p => p[0].toLowerCase()===name.toLowerCase());
-    const unit = row.querySelector('select').value;
+    const unit = field(row,'unit').value;
     if (known && known[3]!==unit) throw Error('Per '+known[0]+' usa '+known[3]+'.');
-    return {row,data:{shop,name:known?.[0]||name,category:known?.[1]||'Spesa',barcode:known?.[2]||'',unit,cents:Math.round(Number(value)*100)}};
+    const category = known?.[1] || field(row,'category').value.trim() || 'Spesa';
+    return {row,data:{shop,name:known?.[0]||name,category,barcode:known?.[2]||'',unit,cents:AiScan.cents(value)}};
   });
   if (!lines.length) throw Error('Seleziona almeno un prodotto.');
   el('receipt-save').disabled = true;
@@ -102,7 +227,7 @@ el('receipt-review').onsubmit = guarded(async e => {
     draw(localView());
     el('receipt-review').hidden = true;
     el('receipt-text').value = '';
-    el('receipt-status').textContent = 'Prezzi registrati: '+lines.length+'.';
+    receiptStatus('Prezzi registrati: '+lines.length+'.');
   } finally { el('receipt-save').disabled = false; }
 });
 </script><script src="./offline.js"></script>
@@ -111,4 +236,5 @@ el('receipt-review').onsubmit = guarded(async e => {
 <script src="./barcode-lookup.js"></script>
 <script src="./shops.js"></script>
 <script src="./scanner-guide.js"></script>
+<script src="./ai-scan.js"></script>
 </html>
