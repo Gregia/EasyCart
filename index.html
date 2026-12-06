@@ -39,23 +39,6 @@ forms.add.onsubmit=guarded(async e=>{e.preventDefault();draw(await api('item',{.
 productForm.category.oninput=suggest;productForm.name.onchange=()=>fill(state.products.find(p=>p[0]===productForm.name.value));productForm.barcode.onchange=()=>fill(state.products.find(p=>p[2]&&p[2]===productForm.barcode.value));
 el('scan').onclick=guarded(async()=>{if(reader)return stop();reader=new ZXing.BrowserMultiFormatReader();el('video').hidden=false;el('scan').textContent='Chiudi fotocamera';try{await reader.decodeFromVideoDevice(null,el('video'),result=>{if(result){productForm.barcode.value=result.getText();productForm.barcode.onchange();stop()}})}catch(e){stop();throw Error('Fotocamera non disponibile. Puoi digitare il codice.')}});
 
-function parseReceipt(text) {
-  const lines = text.split(/\r?\n/).map(line => line.trim()).filter(Boolean);
-  const fiscal = /^(?:documento|scontrino|p\.?\s*iva|partita|via\b|viale\b|piazza\b|tel\b|cassa\b|descrizione|codice|data\b)/i;
-  const shop = lines.slice(0,8).find(line => /[a-z]{3}/i.test(line) && !fiscal.test(line) && !/\d+[.,]\d{2}$/.test(line)) || '';
-  const products = [];
-  for (const line of lines) {
-    if (/^(?:totale(?:\s|$)|pagamento|contante|bancomat|carta di|resto\b)/i.test(line)) break;
-    if (fiscal.test(line) || /\b(?:sconto|iva|subtotale|imponibile|risparmio|pagato|punti|saldo|arrotondamento)\b/i.test(line)) continue;
-    const match = line.match(/^(.+?)\s+(?:€\s*)?(\d+[.,]\d{2})(?:\s*(?:€|[A-D]))?$/i);
-    if (!match || !/[a-zÀ-ÿ]/i.test(match[1]) || /(?:^|\s)-$/.test(match[1])) continue;
-    let name = match[1], price = match[2], unit = 'pz';
-    const quantity = name.match(/^(.*?)\s+(\d+(?:[.,]\d+)?)\s*(kg|pz|l)?\s*[x×]\s*(\d+[.,]\d{2})$/i);
-    if (quantity) { name = quantity[1]; price = quantity[4]; unit = (quantity[3] || 'pz').toLowerCase(); }
-    products.push({name,price,unit});
-  }
-  return {shop,products};
-}
 function receiptRow(product) {
   const row = document.createElement('fieldset');
   row.innerHTML = '<label>Prodotto<input maxlength="200" required></label><label>Prezzo €<input inputmode="decimal" required></label><label>Per<select><option>pz</option><option>kg</option><option>l</option></select></label><button type="button" class="secondary">Elimina</button>';
@@ -63,6 +46,7 @@ function receiptRow(product) {
   name.value = product.name; price.value = product.price;
   row.querySelector('select').value = product.unit;
   row.querySelector('button').onclick = () => row.remove();
+  if (product.note) { const note = document.createElement('small'); note.textContent = product.note; note.style.gridColumn = '1/-1'; row.append(note); }
   return row;
 }
 function reviewReceipt(text) {
@@ -122,4 +106,8 @@ el('receipt-review').onsubmit = guarded(async e => {
     el('receipt-status').textContent = 'Prezzi registrati: '+lines.length+'.';
   } finally { el('receipt-save').disabled = false; }
 });
-</script><script src="./offline.js"></script></html>
+</script><script src="./offline.js"></script>
+<script src="./receipt-parser.js"></script>
+<script src="./shelf-label.js"></script>
+<script src="./barcode-lookup.js"></script>
+</html>
