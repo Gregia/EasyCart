@@ -10,8 +10,8 @@
 <section id="price" hidden><h1>Controlla un prezzo</h1><details id="receipt"><summary>Importa scontrino</summary>
 <label>Foto dello scontrino<input id="receipt-photo" type="file" accept="image/*"></label>
 <details><summary>Incolla il testo dello scontrino</summary><label>Testo letto dal telefono<textarea id="receipt-text" rows="5"></textarea></label><button type="button" class="secondary" id="receipt-read">Leggi testo</button></details>
-<p id="receipt-status" role="status"></p><form id="receipt-review" hidden><label>Supermercato e sede<input id="receipt-shop" list="shops" maxlength="200" required></label><p>Controlla i prezzi per pezzo, kg o litro. Elimina le righe che vuoi escludere.</p><div id="receipt-lines"></div><button id="receipt-save">Importa prezzi</button></form></details><form id="record"><button type="button" id="scan">Scansiona codice</button><video id="video" playsinline muted hidden></video><label>Codice a barre (facoltativo)<input name="barcode" inputmode="numeric"></label><label>Categoria<input name="category" list="categories" required></label><datalist id="categories"></datalist><label>Nome prodotto<input name="name" list="products" required></label><datalist id="products"></datalist><div id="lookup" aria-live="polite"></div><label>Supermercato e sede<input name="shop" list="shops" required></label><datalist id="shops"></datalist><label>Unità<select name="unit"><option>pz</option><option>kg</option><option>l</option></select></label><label>Prezzo per unità (€)<input name="amount" type="number" min=".01" step=".01" required></label><button>Salva prezzo</button></form></section>
-<section id="group" hidden><h1>Il tuo gruppo</h1><article><p id="email"></p><p>Per condividere prezzi e lista, invita una persona a inserire questo codice quando crea il suo account.</p><code id="invite"></code></article><button id="logout">Esci</button></section></section></main>
+<p id="receipt-status" role="status"></p><form id="receipt-review" hidden><div id="receipt-shop" data-shop-pick="receipt"></div><p>Controlla i prezzi per pezzo, kg o litro. Elimina le righe che vuoi escludere.</p><div id="receipt-lines"></div><button id="receipt-save">Importa prezzi</button></form></details><form id="record"><button type="button" id="scan">Scansiona codice</button><video id="video" playsinline muted hidden></video><label>Codice a barre (facoltativo)<input name="barcode" inputmode="numeric"></label><label>Categoria<input name="category" list="categories" required></label><datalist id="categories"></datalist><label>Nome prodotto<input name="name" list="products" required></label><datalist id="products"></datalist><div id="lookup" aria-live="polite"></div><div data-shop-pick="record"></div><label>Unità<select name="unit"><option>pz</option><option>kg</option><option>l</option></select></label><label>Prezzo per unità (€)<input name="amount" type="number" min=".01" step=".01" required></label><button>Salva prezzo</button></form></section>
+<section id="group" hidden><h1>Il tuo gruppo</h1><article><p id="email"></p><p>Per condividere prezzi e lista, invita una persona a inserire questo codice quando crea il suo account.</p><code id="invite"></code></article><h2>Supermercati</h2><div id="shop-group"></div><button id="logout">Esci</button></section></section></main>
 <script src="./scanner.js"></script><script>
 const el=id=>document.getElementById(id), forms=document.forms, productForm=forms.record.elements;
 let state,register=false,reader;
@@ -24,14 +24,14 @@ function fill(p){if(p){['name','category','barcode','unit'].forEach((key,i)=>pro
 function stop(){if(reader)reader.reset();reader=null;el('video').hidden=true;el('scan').textContent='Scansiona codice'}
 document.querySelector('nav').onclick=e=>{if(e.target.dataset.page){stop();notice('');for(const button of document.querySelectorAll('nav button'))button.setAttribute('aria-current',button===e.target?'page':'false');window.scrollTo(0,0);for(const id of ['list','price','group'])el(id).hidden=id!==e.target.dataset.page}}
 function draw(s){if(!s)return;state=s;compareProduct();el('app').hidden=false;el('auth').hidden=true;el('email').textContent=s.email;el('invite').textContent=s.team;
-const shops=[...new Set(s.prices.map(p=>p[1]))];options('shops',shops);options('categories',[...new Set(['Ortofrutta','Latticini','Dispensa',...s.products.map(p=>p[1])])]);suggest();
+const shops=[...new Set(s.prices.map(p=>p[1]))];if(window.drawShops)drawShops();options('categories',[...new Set(['Ortofrutta','Latticini','Dispensa',...s.products.map(p=>p[1])])]);suggest();
 forms.add.elements.name.replaceChildren(...s.products.map(p=>new Option(p[0]+' · '+p[3],p[0])));forms.add.hidden=!s.products.length;
 const items=s.items.filter(i=>i[0]==='Spesa');el('basket').textContent=items.length?'':s.products.length?'La lista è vuota.':'Registra il primo prezzo per aggiungere un prodotto alla lista.';
 for(const [,name,qty] of items){const row=document.createElement('article'),btn=document.createElement('button');row.textContent=name+' · '+qty+' '+s.products.find(p=>p[0]===name)[3]+' ';btn.textContent='Rimuovi';btn.className='secondary';btn.onclick=guarded(async()=>draw(await api('item',{name,list:'Spesa',qty:0})));row.append(btn);el('basket').append(row)}
 el('results').textContent=items.length?'':'Il confronto apparirà quando aggiungi prodotti.';if(!items.length)return;
 const prices=new Map(s.prices.map(([n,k,c])=>[JSON.stringify([n,k]),c]));
 const totals=shops.map(shop=>{let total=0,missing=[];for(const [,n,q] of items){const c=prices.get(JSON.stringify([n,shop]));if(c===undefined)missing.push(n);else total+=Math.round(c*q)}return {shop,total,missing}}).sort((a,b)=>a.missing.length-b.missing.length||a.total-b.total);
-for(const t of totals){const row=document.createElement('article'),label=document.createElement('strong');label.textContent=t.shop;const amount=document.createElement('span');row.className='comparison';const best=!t.missing.length&&t.total===totals[0].total;if(best)row.classList.add('best');amount.textContent=(t.missing.length?'Parziale ': 'Totale ')+(t.total/100).toLocaleString('it-IT',{style:'currency',currency:'EUR'});row.append(label,amount);if(best&&totals.filter(v=>!v.missing.length).length>1){const note=document.createElement('small');note.textContent='Totale più basso';row.append(note)};if(t.missing.length){const note=document.createElement('small');note.textContent='Prezzi mancanti: '+t.missing.join(', ');row.append(note)}el('results').append(row)}}
+for(const t of totals){const row=document.createElement('article'),label=document.createElement('strong');label.textContent=t.shop;const amount=document.createElement('span');row.className='comparison';const best=!t.missing.length&&t.total===totals[0].total;if(best)row.classList.add('best');amount.textContent=(t.missing.length?'Parziale ': 'Totale ')+(t.total/100).toLocaleString('it-IT',{style:'currency',currency:'EUR'});row.append(typeof shopLabel==='function'?shopLabel(t.shop):label,amount);if(best&&totals.filter(v=>!v.missing.length).length>1){const note=document.createElement('small');note.textContent='Totale più basso';row.append(note)};if(t.missing.length){const note=document.createElement('small');note.textContent='Prezzi mancanti: '+t.missing.join(', ');row.append(note)}el('results').append(row)}}
 el('toggle').onclick=()=>{register=!register;el('accountTitle').textContent=register?'Crea il tuo account':'Accedi al tuo gruppo';el('inviteLabel').hidden=!register;el('submitAccount').textContent=register?'Crea account':'Accedi';el('toggle').textContent=register?'Ho già un account':'Crea account';forms.account.elements.password.autocomplete=register?'new-password':'current-password'};
 forms.account.onsubmit=guarded(async e=>{e.preventDefault();await api(register?'register':'login',Object.fromEntries(new FormData(forms.account)));forms.account.reset();draw(await api('state'))});
 forms.record.onsubmit=guarded(async e=>{e.preventDefault();const d=Object.fromEntries(new FormData(forms.record));draw(await api('price',{...d,cents:Math.round(Number(d.amount)*100)}));const savedShop=d.shop;forms.record.reset();productForm.shop.value=savedShop;suggest();compareProduct();notice('Prezzo salvato per '+d.name+'.')});
@@ -51,8 +51,7 @@ function receiptRow(product) {
 }
 function reviewReceipt(text) {
   const {shop,products} = parseReceipt(text);
-  const shops = [...state.prices.map(p => p[1]), 'Coop','Conad','Esselunga','Lidl','Eurospin','Aldi','Carrefour','Pam','Despar'];
-  el('receipt-shop').value = shops.find(s => s.toLowerCase()===shop.toLowerCase()) || shop;
+  chooseReceiptShop(shop);
   el('receipt-lines').replaceChildren(...products.map(receiptRow));
   el('receipt-review').hidden = !products.length;
   el('receipt-status').textContent = products.length ? 'Righe da controllare: '+products.length : 'Nessun prodotto riconosciuto. Prova una foto più nitida o correggi il testo.';
@@ -86,7 +85,7 @@ el('receipt-photo').onchange = async event => {
 };
 el('receipt-review').onsubmit = guarded(async e => {
   e.preventDefault();
-  const shop = el('receipt-shop').value.trim();
+  const shop = shopValue('receipt');
   const lines = [...el('receipt-lines').children].map(row => {
     const [label,amount] = row.querySelectorAll('input');
     const name = label.value.trim(), value = amount.value.trim().replace(',','.');
@@ -110,4 +109,6 @@ el('receipt-review').onsubmit = guarded(async e => {
 <script src="./receipt-parser.js"></script>
 <script src="./shelf-label.js"></script>
 <script src="./barcode-lookup.js"></script>
+<script src="./shops.js"></script>
+<script src="./scanner-guide.js"></script>
 </html>

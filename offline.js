@@ -77,7 +77,7 @@ function compareProduct() {
   box.append(title);
   for(const [shop,cents] of [...rows].sort((a,b)=>a[1]-b[1])) {
     const row=document.createElement('article'), amount=document.createElement('span');
-    row.className='comparison';row.append(shop);
+    row.className='comparison';row.append(typeof shopLabel==='function'?shopLabel(shop):shop);
     amount.textContent=(cents/100).toLocaleString('it-IT',{style:'currency',currency:'EUR'})+' / '+productForm.unit.value;
     row.append(amount);box.append(row);
   }
